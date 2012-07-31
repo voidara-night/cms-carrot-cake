@@ -103,6 +103,15 @@ namespace Carrotware.CMS.UI.Admin.Manage {
         protected global::System.Web.UI.HtmlControls.HtmlInputButton btnEditCoreInfo;
         
         /// <summary>
+        /// btnAddChild control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlInputButton btnAddChild;
+        
+        /// <summary>
         /// btnSortChildPages control.
         /// </summary>
         /// <remarks>
