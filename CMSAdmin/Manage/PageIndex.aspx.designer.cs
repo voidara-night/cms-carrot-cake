@@ -13,40 +13,22 @@ namespace Carrotware.CMS.UI.Admin {
     public partial class PageIndex {
         
         /// <summary>
+        /// ucPageMenuItems1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::Carrotware.CMS.UI.Admin.Manage.ucPageMenuItems ucPageMenuItems1;
+        
+        /// <summary>
         /// gvPages control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvPages;
-        
-        /// <summary>
-        /// ddlTemplate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlTemplate;
-        
-        /// <summary>
-        /// gvApply control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.GridView gvApply;
-        
-        /// <summary>
-        /// btnSaveMapping control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnSaveMapping;
+        protected global::Carrotware.Web.UI.Controls.CarrotGridView gvPages;
         
         /// <summary>
         /// hdnInactive control.
@@ -58,13 +40,13 @@ namespace Carrotware.CMS.UI.Admin {
         protected global::System.Web.UI.WebControls.HiddenField hdnInactive;
         
         /// <summary>
-        /// hdnSort control.
+        /// hdnActive control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hdnSort;
+        protected global::System.Web.UI.WebControls.HiddenField hdnActive;
         
         /// <summary>
         /// Master property.
