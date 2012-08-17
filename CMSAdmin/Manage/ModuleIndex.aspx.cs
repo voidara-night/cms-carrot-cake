@@ -31,6 +31,7 @@ namespace Carrotware.CMS.UI.Admin {
 
 		protected override void OnInit(EventArgs e) {
 			ucAdminModule c = (ucAdminModule)Page.LoadControl("~/Manage/ucAdminModule.ascx");
+			c.HideList = false;
 			c.LoadModule();
 
 			if (c.UseAjax) {
@@ -39,6 +40,7 @@ namespace Carrotware.CMS.UI.Admin {
 				phNoAjax.Controls.Add(c);
 			}
 
+			base.OnInit(e);
 		}
 
 
