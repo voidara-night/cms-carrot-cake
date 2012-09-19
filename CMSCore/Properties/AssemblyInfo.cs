@@ -37,13 +37,6 @@ using System.Web.UI;
 [assembly: AssemblyFileVersion("4.1.0.0")]
 
 
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.ALTER01.sql", "text/plain")]
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.ALTER01a.sql", "text/plain")]
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.ALTER02.sql", "text/plain")]
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.ALTER03.sql", "text/plain")]
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.ALTER04.sql", "text/plain")]
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.ALTER05.sql", "text/plain")]
-[assembly: WebResource("Carrotware.CMS.Core.DataScripts.CREATE01.sql", "text/plain")]
 
 [assembly: WebResource("Carrotware.CMS.Core.SiteContent.ErrorFormat.htm", "text/plain")]
 
