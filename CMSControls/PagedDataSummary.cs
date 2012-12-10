@@ -135,7 +135,7 @@ namespace Carrotware.CMS.UI.Controls {
 				Dictionary<string, string> _dict = new Dictionary<string, string>();
 				_dict.Add("Blog", "Blog");
 				_dict.Add("ContentPage", "Content Page");
-
+				_dict.Add("SpecifiedCategories", "Specified Categories");
 				return _dict;
 			}
 		}
@@ -143,6 +143,7 @@ namespace Carrotware.CMS.UI.Controls {
 		public enum SummaryContentType {
 			Blog,
 			ContentPage,
+			SpecifiedCategories,
 		}
 
 
@@ -306,7 +307,15 @@ namespace Carrotware.CMS.UI.Controls {
 					string arg = context.Request.Form["__EVENTARGUMENT"].ToString();
 					string tgt = context.Request.Form["__EVENTTARGET"].ToString();
 
-					if (tgt.Contains(this.ID + "$") && tgt.Contains("$" + rpPagedSummary.ID + "$")) {
+					string sParm = this.ClientID.Replace(this.ID, "").Replace("_", "$");
+					if (string.IsNullOrEmpty(sParm)) {
+						sParm = this.ID + "$";
+					}
+
+					if (tgt.StartsWith(sParm)
+						&& tgt.Contains(this.ID + "$")
+						&& tgt.Contains("$" + sBtnName)
+						&& tgt.Contains("$" + rpPagedSummary.ID + "$")) {
 						string[] parms = tgt.Split('$');
 						int pg = int.Parse(parms[parms.Length - 1].Replace(sBtnName, ""));
 						PageNumber = pg;
@@ -341,20 +350,28 @@ namespace Carrotware.CMS.UI.Controls {
 
 			ContentPageType.PageType viewContentType = ContentPageType.PageType.BlogEntry;
 
-			if (ContentType != SummaryContentType.Blog) {
-				viewContentType = ContentPageType.PageType.ContentEntry;
-				TotalRecords = navHelper.GetSitePageCount(SiteData.CurrentSiteID, viewContentType, !SecurityData.IsAuthEditor);
-				lstContents = navHelper.GetLatestContentPagedList(SiteData.CurrentSiteID, viewContentType, !SecurityData.IsAuthEditor, PageSize, iPageNbr, sSortFld, sSortDir);
-			} else {
-				TotalRecords = navHelper.GetFilteredContentPagedCount(SiteData.CurrentSite, SiteData.CurrentScriptName, !SecurityData.IsAuthEditor);
-				lstContents = navHelper.GetFilteredContentPagedList(SiteData.CurrentSite, SiteData.CurrentScriptName, !SecurityData.IsAuthEditor, PageSize, iPageNbr, sSortFld, sSortDir);
+			switch (ContentType) {
+				case SummaryContentType.Blog:
+					viewContentType = ContentPageType.PageType.BlogEntry;
+					TotalRecords = navHelper.GetFilteredContentPagedCount(SiteData.CurrentSite, SiteData.CurrentScriptName, !SecurityData.IsAuthEditor);
+					lstContents = navHelper.GetFilteredContentPagedList(SiteData.CurrentSite, SiteData.CurrentScriptName, !SecurityData.IsAuthEditor, PageSize, iPageNbr, sSortFld, sSortDir);
+					break;
+				case SummaryContentType.ContentPage:
+					viewContentType = ContentPageType.PageType.ContentEntry;
+					TotalRecords = navHelper.GetSitePageCount(SiteData.CurrentSiteID, viewContentType, !SecurityData.IsAuthEditor);
+					lstContents = navHelper.GetLatestContentPagedList(SiteData.CurrentSiteID, viewContentType, !SecurityData.IsAuthEditor, PageSize, iPageNbr, sSortFld, sSortDir);
+					break;
+				case SummaryContentType.SpecifiedCategories:
+					viewContentType = ContentPageType.PageType.BlogEntry;
+					TotalRecords = navHelper.GetFilteredContentByIDPagedCount(SiteData.CurrentSite, SelectedCategories, !SecurityData.IsAuthEditor);
+					lstContents = navHelper.GetFilteredContentByIDPagedList(SiteData.CurrentSite, SelectedCategories, !SecurityData.IsAuthEditor, PageSize, iPageNbr, sSortFld, sSortDir);
+					break;
 			}
 
 			lstContents.ToList().ForEach(q => IdentifyLinkAsInactive(q));
 
 			rpDetails.DataSource = lstContents;
 			rpDetails.DataBind();
-
 
 			TotalPages = TotalRecords / PageSize;
 
@@ -401,7 +418,6 @@ namespace Carrotware.CMS.UI.Controls {
 
 		}
 
-
 		private void RenderWrappedControl(HtmlTextWriter writer, Control ctrl, string sCSSValue) {
 			writer.WriteLine();
 			if (!string.IsNullOrEmpty(sCSSValue)) {
@@ -415,6 +431,7 @@ namespace Carrotware.CMS.UI.Controls {
 		}
 
 		protected override void OnPreRender(EventArgs e) {
+			string[] delimCat = DelimetedSelectedCategoriesString.Replace(",", ";").Replace("|", ";").Split(';');
 
 			try {
 
@@ -434,21 +451,37 @@ namespace Carrotware.CMS.UI.Controls {
 
 					CSSPageFooter = GetParmValue("CSSPageFooter", "");
 
-					DelimetedSelectedCategoriesString = GetParmValue("DelimetedCategoryString", "");
+					//DelimetedSelectedCategoriesString = GetParmValue("DelimetedCategoryString", "");
+
+					ContentType = (SummaryContentType)Enum.Parse(typeof(SummaryContentType), GetParmValue("ContentType", "Blog"), true);
 
 					SelectedCategories = new List<Guid>();
 
-					try {
-						List<string> lst = GetParmValueList("SelectedCategories");
+					List<string> lstCategories = GetParmValueList("SelectedCategories");
+					foreach (string sCat in delimCat) {
+						if (!string.IsNullOrEmpty(sCat)) {
+							SelectedCategories.Add(new Guid(sCat));
+						}
+					}
+					foreach (string sCat in lstCategories) {
+						if (!string.IsNullOrEmpty(sCat)) {
+							SelectedCategories.Add(new Guid(sCat));
+						}
+					}
 
-						foreach (string str in lst) {
-							if (!string.IsNullOrEmpty(str)) {
-								SelectedCategories.Add(new Guid(str));
+				} else {
+					if (delimCat.Length > 0) {
+						SelectedCategories = new List<Guid>();
+
+						foreach (string sCat in delimCat) {
+							if (!string.IsNullOrEmpty(sCat)) {
+								SelectedCategories.Add(new Guid(sCat));
 							}
 						}
-					} catch (Exception ex) { }
-
-					ContentType = (SummaryContentType)Enum.Parse(typeof(SummaryContentType), GetParmValue("ContentType", "Blog"), true);
+					}
+				}
+				if (SelectedCategories.Count > 0) {
+					ContentType = SummaryContentType.SpecifiedCategories;
 				}
 			} catch (Exception ex) {
 			}
