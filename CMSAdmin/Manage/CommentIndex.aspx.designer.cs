@@ -13,40 +13,13 @@ namespace Carrotware.CMS.UI.Admin.Manage {
     public partial class CommentIndex {
         
         /// <summary>
-        /// gvPages control.
+        /// ucCommentIndex1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::Carrotware.Web.UI.Controls.CarrotGridView gvPages;
-        
-        /// <summary>
-        /// hdnPageSize control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hdnPageSize;
-        
-        /// <summary>
-        /// hdnPageNbr control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.HiddenField hdnPageNbr;
-        
-        /// <summary>
-        /// rpDataPager control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Repeater rpDataPager;
+        protected global::Carrotware.CMS.UI.Admin.Manage.ucCommentIndex ucCommentIndex1;
         
         /// <summary>
         /// Master property.
