@@ -74,8 +74,6 @@
 			</td>
 			<td valign="top">
 				<asp:TextBox ValidationGroup="inputForm" onkeypress="return ProcessKeyPress(event)" ID="txtHead" runat="server" Columns="45" MaxLength="200" />
-				<%--<asp:RequiredFieldValidator ValidationGroup="inputForm" ControlToValidate="txtHead" ID="RequiredFieldValidator3" runat="server"
-					ErrorMessage="Required" Display="Dynamic"></asp:RequiredFieldValidator>--%>
 			</td>
 		</tr>
 		<tr>

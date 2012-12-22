@@ -50,7 +50,7 @@ namespace Carrotware.CMS.UI.Admin.Manage {
 
 					lblUpdated.Text = pageContents.EditDate.ToString();
 
-					chkActive.Checked = Convert.ToBoolean(pageContents.PageActive);
+					chkActive.Checked = pageContents.PageActive;
 				}
 			}
 
