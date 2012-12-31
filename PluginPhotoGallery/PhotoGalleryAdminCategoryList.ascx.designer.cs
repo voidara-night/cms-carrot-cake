@@ -10,7 +10,7 @@
 namespace Carrotware.CMS.UI.Plugins.PhotoGallery {
     
     
-    public partial class PhotoGalleryAdminCategoryList {
+    public partial class PhotoGalleryAdminGalleryList {
         
         /// <summary>
         /// gvPages control.
