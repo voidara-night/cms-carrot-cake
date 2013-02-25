@@ -4,6 +4,8 @@
 			text-align: left;
 			padding: 0;
 			margin: 0;
+			list-style: none;
+			text-decoration: none;
 			font-size: {FONT_SIZE};
 		}
 
@@ -14,6 +16,7 @@
 			background: {BG_HEX};
 			height: 3em;
 			list-style: none;
+			text-decoration: none;
 			z-index: 990;
 			{TOP_BACKGROUND_STYLE}
 		}
@@ -31,7 +34,7 @@
 			height: 100%;
 			color: {FORE_HEX};
 			text-decoration: none;
-			line-height: 3;
+			line-height: 3em;
 		}
 
 		{MENU_ID} > li, {MENU_ID} > li a {
@@ -78,7 +81,6 @@
 			width: 14em;
 			margin: 0;
 			padding: 0.5em 0;
-			list-style: none;
 			background: {SUB_BG_HEX};
 			position: absolute;
 			top: -1000em;
