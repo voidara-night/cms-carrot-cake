@@ -10,9 +10,9 @@
 						<li class="cmsWidgetCogIcon"><a class="cmsWidgetBarLink cmsWidgetBarIconCog" id="cmsWidgetBarIcon" href="javascript:void(0);">Modify</a>
 							<ul class="cmsMnuChildren">
 								<li runat="server" id="liEdit"><a class="cmsWidgetBarLink cmsWidgetBarIconPencil" id="cmsContentEditLink" href="javascript:{WIDGET_JS}">Edit </a></li>
-								<li runat="server" id="liHistory"><a class="cmsWidgetBarLink cmsWidgetBarIconWidget2" id="cmsContentEditLink" href="javascript:cmsManageWidgetHistory('{WIDGET_KEY}')">
+								<li runat="server" id="liHistory"><a class="cmsWidgetBarLink cmsWidgetBarIconWidget2" id="cmsContentHistoryLink" href="javascript:cmsManageWidgetHistory('{WIDGET_KEY}')">
 									History </a></li>
-								<li runat="server" id="liRemove"><a class="cmsWidgetBarLink cmsWidgetBarIconCross" id="cmsContentLink" href="javascript:cmsRemoveWidgetLink('{WIDGET_KEY}');">
+								<li runat="server" id="liRemove"><a class="cmsWidgetBarLink cmsWidgetBarIconCross" id="cmsContentEditLink" href="javascript:cmsRemoveWidgetLink('{WIDGET_KEY}');">
 									Remove </a></li>
 							</ul>
 						</li>

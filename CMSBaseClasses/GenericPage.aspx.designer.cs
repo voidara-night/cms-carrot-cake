@@ -13,6 +13,15 @@ namespace Carrotware.CMS.UI.Base {
     public partial class GenericPage {
         
         /// <summary>
+        /// Head1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlHead Head1;
+        
+        /// <summary>
         /// form1 control.
         /// </summary>
         /// <remarks>
@@ -20,104 +29,5 @@ namespace Carrotware.CMS.UI.Base {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-        
-        /// <summary>
-        /// litPageHeading control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litPageHeading;
-        
-        /// <summary>
-        /// phCenterTop control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.WidgetContainer phCenterTop;
-        
-        /// <summary>
-        /// BodyCenter control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.ContentContainer BodyCenter;
-        
-        /// <summary>
-        /// phCenterBottom control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.WidgetContainer phCenterBottom;
-        
-        /// <summary>
-        /// pnlHiddenControls control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlHiddenControls;
-        
-        /// <summary>
-        /// phLeftTop control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.WidgetContainer phLeftTop;
-        
-        /// <summary>
-        /// BodyLeft control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.ContentContainer BodyLeft;
-        
-        /// <summary>
-        /// phLeftBottom control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.WidgetContainer phLeftBottom;
-        
-        /// <summary>
-        /// phRightTop control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.WidgetContainer phRightTop;
-        
-        /// <summary>
-        /// BodyRight control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.ContentContainer BodyRight;
-        
-        /// <summary>
-        /// phRightBottom control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::Carrotware.CMS.UI.Controls.WidgetContainer phRightBottom;
     }
 }
