@@ -20,6 +20,33 @@ namespace Carrotware.CMS.UI.Controls {
 	[ToolboxData("<{0}:ChildNavigation runat=server></{0}:ChildNavigation>")]
 	public class ChildNavigation : BaseNavHeaded {
 
+		public enum SortOrder {
+			SortAsc,
+			SortDesc,
+			DateAsc,
+			DateDesc,
+			TitleAsc,
+			TitleDesc,
+		}
+
+		[Category("Appearance")]
+		[DefaultValue("SortAsc")]
+		public SortOrder SortNavBy {
+			get {
+				string s = (string)ViewState["SortNavBy"];
+				SortOrder c = SortOrder.SortAsc;
+				if (!string.IsNullOrEmpty(s)) {
+					try {
+						c = (SortOrder)Enum.Parse(typeof(SortOrder), s, true);
+					} catch (Exception ex) { }
+				}
+				return c;
+			}
+			set {
+				ViewState["SortNavBy"] = value.ToString();
+			}
+		}
+
 		public bool IncludeParent { get; set; }
 
 		protected override void LoadData() {
@@ -27,17 +54,35 @@ namespace Carrotware.CMS.UI.Controls {
 
 			List<SiteNav> lstNav = navHelper.GetChildNavigation(SiteData.CurrentSiteID, SiteData.AlternateCurrentScriptName, !SecurityData.IsAuthEditor);
 
-			if (IncludeParent) {
-				if (lstNav != null && lstNav.Count > 0) {
-					SiteNav p = GetParent(lstNav.OrderByDescending(x => x.Parent_ContentID).FirstOrDefault().Parent_ContentID);
-					if (p != null) {
-						p.NavOrder = -100;
-						lstNav.Add(p);
-					}
+			if (this.IncludeParent && lstNav != null && lstNav.Where(x => x.ShowInSiteNav == true).Count() > 0) {
+				SiteNav p = GetParent(lstNav.OrderByDescending(x => x.Parent_ContentID).FirstOrDefault().Parent_ContentID);
+				if (p != null) {
+					p.NavOrder = -100;
+					lstNav.Add(p);
 				}
 			}
 
-			this.NavigationData = lstNav.OrderBy(ct => ct.NavMenuText).OrderBy(ct => ct.NavOrder).ToList();
+			switch (this.SortNavBy) {
+				case SortOrder.TitleAsc:
+					this.NavigationData = lstNav.OrderBy(ct => ct.NavMenuText).ToList();
+					break;
+				case SortOrder.TitleDesc:
+					this.NavigationData = lstNav.OrderByDescending(ct => ct.NavMenuText).ToList();
+					break;
+				case SortOrder.DateAsc:
+					this.NavigationData = lstNav.OrderBy(ct => ct.NavMenuText).OrderBy(ct => ct.GoLiveDate).ToList();
+					break;
+				case SortOrder.DateDesc:
+					this.NavigationData = lstNav.OrderBy(ct => ct.NavMenuText).OrderByDescending(ct => ct.GoLiveDate).ToList();
+					break;
+				case SortOrder.SortDesc:
+					this.NavigationData = lstNav.OrderBy(ct => ct.NavMenuText).OrderByDescending(ct => ct.NavOrder).ToList();
+					break;
+				case SortOrder.SortAsc:
+				default:
+					this.NavigationData = lstNav.OrderBy(ct => ct.NavMenuText).OrderBy(ct => ct.NavOrder).ToList();
+					break;
+			}
 		}
 
 		protected SiteNav GetParent(Guid? rootContentID) {
