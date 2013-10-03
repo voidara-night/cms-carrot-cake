@@ -17,8 +17,8 @@ AS BEGIN
 
 SET NOCOUNT ON
 
-	DECLARE @UTCDate Date
-	SET @UTCDate = GETUTCDATE()
+	DECLARE @UTCDateTime Datetime
+	SET @UTCDateTime = GetUTCDate()
 	
     DECLARE @ContentTypeID uniqueidentifier
     SELECT  @ContentTypeID = (select top 1 ct.ContentTypeID from dbo.carrot_ContentType ct where ct.ContentTypeValue = 'BlogEntry')
@@ -34,14 +34,14 @@ SET NOCOUNT ON
 	insert into @tblTallies(SiteID, ContentCount, DateMonth, DateSlug)
 		SELECT SiteID, COUNT(Root_ContentID) AS ContentCount, DateMonth, DateSlug
 		FROM   (SELECT Root_ContentID, SiteID, ContentTypeID, 
-					CONVERT(datetime, CONVERT(nvarchar(25), GoLiveDateLocal, 112)) AS DateMonth, 
-					DATENAME(MONTH, GoLiveDateLocal) + ' ' + CAST(YEAR(GoLiveDateLocal) as nvarchar(50)) AS DateSlug
+					CONVERT(datetime, CONVERT(nvarchar(100), GoLiveDateLocal, 112)) AS DateMonth, 
+					DATENAME(MONTH, GoLiveDateLocal) + ' ' + CAST(YEAR(GoLiveDateLocal) as nvarchar(100)) AS DateSlug
 			FROM (SELECT Root_ContentID, SiteID, ContentTypeID, (GoLiveDateLocal - DAY(GoLiveDateLocal) + 1) as GoLiveDateLocal
 				FROM [dbo].[carrot_RootContent]
 				WHERE SiteID = @SiteID
 					AND (PageActive = 1 OR @ActiveOnly = 0)
-					AND (GoLiveDate < @UTCDate OR @ActiveOnly = 0)
-					AND (RetireDate > @UTCDate OR @ActiveOnly = 0)
+					AND (GoLiveDate < @UTCDateTime OR @ActiveOnly = 0)
+					AND (RetireDate > @UTCDateTime OR @ActiveOnly = 0)
 					AND ContentTypeID = @ContentTypeID ) AS Y) AS Z
 
 		GROUP BY SiteID, DateMonth, DateSlug
