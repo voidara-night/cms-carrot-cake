@@ -1,12 +1,7 @@
 ﻿CREATE PROCEDURE [dbo].[carrot_UpdateGoLiveLocal]
     @SiteID uniqueidentifier,
-    @UTCOffsetInMinutes int = 0
+    @tmp xml = '<rows />'
 
-/*
-
-exec [carrot_UpdateGoLiveLocal] '3BD253EA-AC65-4eb6-A4E7-BB097C2255A0', 360
-
-*/
 
 AS BEGIN
 
@@ -21,13 +16,47 @@ SET NOCOUNT ON
     IF ( @@TRANCOUNT = 0 ) BEGIN
         BEGIN TRANSACTION
         SET @TranStarted = 1
-    END ELSE
+    END ELSE BEGIN
         SET @TranStarted = 0
+	END
 
+		DECLARE @tblContent TABLE
+		(
+		  Root_ContentID uniqueidentifier,
+		  GoLiveDateLocal datetime
+		)
 
-	UPDATE [dbo].[carrot_RootContent]
-	set GoLiveDateLocal = DATEADD(mi, @UTCOffsetInMinutes, GoLiveDate)
-	WHERE SiteID = @SiteID
+		DECLARE @tblBlogs TABLE
+		(
+		  Root_ContentID uniqueidentifier,
+		  GoLiveDateLocal datetime,
+		  [FileName] nvarchar(256)  
+		)
+
+		INSERT INTO @tblContent(Root_ContentID, GoLiveDateLocal)
+		SELECT
+			ref.value ('Root_ContentID[1]', 'uniqueidentifier') as Root_ContentID,
+			ref.value ('GoLiveDateLocal[1]', 'datetime') as GoLiveDateLocal
+		FROM @tmp.nodes ('//ContentLocalTime') T(ref);
+
+		INSERT INTO @tblBlogs(Root_ContentID, GoLiveDateLocal, [FileName])
+		SELECT
+			ref.value ('Root_ContentID[1]', 'uniqueidentifier') as Root_ContentID,
+			ref.value ('GoLiveDateLocal[1]', 'datetime') as GoLiveDateLocal,	
+			ref.value ('FileName[1]', 'nvarchar(256)') as [FileName]
+		FROM @tmp.nodes ('//BlogPostPageUrl') T(ref);
+
+		UPDATE rc
+			SET GoLiveDateLocal = c.GoLiveDateLocal
+		FROM [dbo].[carrot_RootContent] rc
+			INNER JOIN @tblContent c on rc.Root_ContentID = c.Root_ContentID
+		WHERE SiteID = @SiteID
+
+		UPDATE rc
+			SET [FileName] = b.[FileName]
+		FROM [dbo].[carrot_RootContent] rc
+			INNER JOIN @tblBlogs b on rc.Root_ContentID = b.Root_ContentID
+		WHERE SiteID = @SiteID
 
 
 	IF ( @@ERROR <> 0 ) BEGIN
@@ -53,3 +82,5 @@ Cleanup:
 
 END
 
+
+GO
