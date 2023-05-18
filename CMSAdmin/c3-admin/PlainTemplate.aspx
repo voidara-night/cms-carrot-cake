@@ -1,12 +1,28 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" Inherits="Carrotware.CMS.UI.Base.GenericPage" %>
 
 <%@ Import Namespace="Carrotware.CMS.Core" %>
+<%@ Import Namespace="Carrotware.CMS.UI.Admin" %>
+
 <!DOCTYPE HTML>
 <script runat="server">
+	string main = string.Empty;
+	string mainXDk = string.Empty;
+	string mainDk = string.Empty;
+	string mainLt = string.Empty;
+	string styleSheetPath = "";
 
 	protected override void OnLoad(EventArgs e) {
 
 		base.OnLoad(e);
+
+		styleSheetPath = ControlUtilities.GetWebResourceUrl(typeof(AdminBaseMasterPage), "Carrotware.CMS.UI.Admin.cmsTemplates.plain.css");
+
+		main = AdminBaseMasterPage.MainColorCode;
+		mainXDk = CmsSkin.DarkenColor(main, 0.35);
+		mainDk = CmsSkin.DarkenColor(main, 0.15);
+		mainLt = CmsSkin.LightenColor(main, 0.15);
+
+		TwoLevelNavigation1.SetThemeColor(main);
 
 		if (this.IsSiteIndex) {
 			PagedDataSummary2.Visible = true;
@@ -25,262 +41,38 @@
 <html>
 <head id="Head1" runat="server">
 	<meta charset="utf-8" />
-	<carrot:jquerybasic runat="server" ID="jquerybasic1" SelectedSkin="GlossyBlack" UseJqueryMigrate="true" />
+	<carrot:jquerybasic runat="server" ID="jquerybasic1" SelectedSkin="GlossyBlack" JQVersion="1.11" />
 	<script type="text/javascript">
 		$(document).ready(function () {
 			$("input:button, input:submit, input:reset").button();
 		});
 	</script>
 	<title>plain</title>
-	<style type="text/css">
-		body {
-			margin: 0;
-			padding: 0;
-			background: #FFFFFF;
-			font-family: Arial, Helvetica, sans-serif;
-			font-size: 12px;
-			color: #787878;
-		}
 
-		h1, h2, h3 {
-			margin: 0;
-			padding: 0;
-			font-weight: normal;
-			color: #000000;
-			margin-bottom: 5px;
-		}
-
-		h1 {
-			font-size: 2.5em;
-		}
-
-		h2 {
-			font-size: 2em;
-		}
-
-		h3 {
-			font-size: 1.5em;
-		}
-
-		p, ul, ol {
-			margin-top: 0;
-			line-height: 180%;
-		}
-
-		a {
-			text-decoration: none;
-			color: #424242;
-		}
-
-			a:hover {
-				text-decoration: underline;
-				color: #333333;
+	<asp:PlaceHolder runat="server" ID="phCss">
+		<link href="<%=styleSheetPath %>" rel="stylesheet" type="text/css" />
+		<style type="text/css">
+			a {
+				color: <%=String.Format("{0}", mainDk)%>;
 			}
 
-		#wrapper {
-			width: 980px;
-			margin: 0 auto;
-			padding: 0;
-		}
-
-		/* Header */
-
-		#header {
-			clear: both;
-			width: 980px;
-			height: 300px;
-			margin: 0 auto;
-			padding: 0px;
-		}
-
-		/* Menu */
-
-		#menu {
-			width: 940px;
-			margin: 0 auto;
-			padding: 0;
-			padding-bottom: 10px;
-		}
-
-		/* Page */
-
-		#page {
-			width: 940px;
-			margin: 0 auto;
-			padding: 0px 0px 0px 0px;
-		}
-
-		#page-bgtop {
-			padding: 10px 0px;
-		}
-
-		/* Content */
-
-		#content {
-			float: right;
-			width: 580px;
-			padding: 20px 0px 0px 0px;
-		}
-
-		.text-danger {
-			color: #990000;
-		}
-
-		.searchbox {
-			background: #ffffff url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAAK/INwWK6QAAAAlwSFlzAAAOwwAADsMBx2+oZAAAABh0RVh0U29mdHdhcmUAcGFpbnQubmV0IDQuMC42/Ixj3wAAAWlJREFUKM9t0L1LglEUx/Hv82jklPVUlDZEYBAJjVnwEC01hoQUEQ1B9gf0AkJTEeRQg2tLoLSJuPQHBC4Ojb0MJdSQVGCI7957vS2lFP3OeD6cwzmGBnYDZgTbsDSNQj1TiyaytGPCftiRbo3WYkX/p78ck6PO9Gq4A4ydgCPdvFhP4GcExTO3p1tsloNX2Z8JEZFfjzPPON248DG7dy7zRDorbJFiEjcKhULgxldJmXYbOKxmEg8SgUSgUAw1klg/wKmQIBFoFAqNQgpE54pqQYV4RiJRKCSSvApVC21Qz7SWeeAD8Y0+ybkOGrk2qEW1J7pNlkdKlHnk5ixnu9T0xNr3HzTBcNdRPd9I1ZMSHfIczpg+SlzyMPzyBoYGFgNETBurRbXU7V5hDAf3nLSE9/3N0PzO5IY/vsQgBa45f+qbcv7pc5cYoxhfAIqM9FVM9D/l3ejRc9r72jug+Rdo+i3nca9Lo/kCQxOt+BiAd1oAAAAASUVORK5CYII=") no-repeat scroll 4px 4px;
-			padding: 0.1em 0.1em 0.1em 25px;
-			font-size: 14pt;
-			width: 175px;
-		}
-
-		.post {
-			margin-bottom: 15px;
-		}
-
-			.post .title {
-				height: 38px;
-				margin-bottom: 10px;
-				padding: 12px 0 0 0px;
-				letter-spacing: -.5px;
-				color: #82050B;
-			}
-
-				.post .title a {
-					color: #82050B;
-					border: none;
+				a:hover {
+					color: <%=String.Format("{0}", mainLt)%>;
 				}
 
-			.post .entry {
-				padding: 0px 0px 20px 0px;
-				padding-bottom: 20px;
-				text-align: justify;
+			#logo a {
+				color: <%=String.Format("{0}", mainXDk)%>;
 			}
 
-		.links {
-			padding-top: 20px;
-			font-size: 12px;
-			font-weight: bold;
-		}
-
-		/* Sidebar */
-
-		#sidebar {
-			float: left;
-			width: 280px;
-			margin: 0px;
-			padding: 0px 0px 0px 0px;
-			color: #787878;
-		}
-
-			#sidebar ul {
-				margin: 0;
-				padding: 0;
-				list-style: none;
-			}
-
-			#sidebar li {
-				margin: 0;
-				padding: 0;
-			}
-
-				#sidebar li ul {
-					margin: 0px 0px;
-					padding-bottom: 30px;
+				#logo a:hover {
+					color: <%=String.Format("{0}", mainDk)%>;
 				}
 
-				#sidebar li li {
-					line-height: 25px;
-					margin: 0px 30px 15px;
-					border-left: none;
-					border-bottom: dotted 1px #737373;
-				}
-
-			#sidebar h2 {
-				height: 30px;
-				padding-left: 30px;
-				letter-spacing: -.5px;
-				font-size: 1.8em;
+			h1, h2, h3, h4 {
+				color: <%=String.Format("{0}", mainXDk)%>;
 			}
-
-			#sidebar p {
-				margin: 0 0px;
-				padding: 0px 30px 20px 30px;
-				text-align: justify;
-			}
-
-			#sidebar a {
-				border: none;
-			}
-
-				#sidebar a:hover {
-					text-decoration: underline;
-					color: #8A8A8A;
-				}
-
-		/* Footer */
-
-		#footer {
-			height: 50px;
-			margin: 0 auto;
-			padding: 0px 0 15px 0;
-			background: #ECECEC;
-			border-top: 1px solid #DEDEDE;
-			font-family: Arial, Helvetica, sans-serif;
-		}
-
-			#footer p {
-				margin: 0;
-				padding-top: 20px;
-				line-height: normal;
-				font-size: 9px;
-				text-transform: uppercase;
-				text-align: center;
-				color: #A0A0A0;
-			}
-
-			#footer a {
-				color: #8A8A8A;
-			}
-
-		/* OTHER */
-
-		.aligncenter, div.aligncenter {
-			display: block;
-			margin-left: auto;
-			margin-right: auto;
-		}
-
-		.pagerfooterlinks {
-			line-height: normal;
-			color: #ffffff;
-		}
-
-			.pagerfooterlinks .pagerlink {
-				margin: 2px 2px 2px 2px;
-				padding: 5px 5px 5px 5px;
-				border: 2px solid #333333;
-				background-color: #cccccc;
-				float: left;
-			}
-
-				.pagerfooterlinks .pagerlink a {
-					margin: 2px 2px 2px 2px;
-					padding: 5px 5px 5px 5px;
-					font-weight: bold;
-					color: #666666;
-				}
-
-					.pagerfooterlinks .pagerlink a.selected {
-						color: #ffffff;
-						font-weight: bold;
-					}
-
-			.pagerfooterlinks .selectedwrap {
-				color: #ffffff;
-				background-color: #333333;
-				font-weight: bold;
-			}
-	</style>
+		</style>
+	</asp:PlaceHolder>
 </head>
 <body>
 	<form id="form1" runat="server">
@@ -294,8 +86,7 @@
 				<carrot:SiteDataProperty runat="server" ID="SiteDataProperty2" DataField="SiteTagline" />
 			</p>
 			<div id="menu">
-				<carrot:TwoLevelNavigation runat="server" ID="TwoLevelNavigation1" WrapList="false" ForeColor="#424242" SelFGColor="#ffffff"
-					SubBGColor="#787878" SubFGColor="#ffffff" UnSelBGColor="#808080" UnSelFGColor="#eeeeee" FontSize="14px" />
+				<carrot:TwoLevelNavigation runat="server" ID="TwoLevelNavigation1" WrapList="false" FontSize="14px" />
 			</div>
 			<div style="clear: both;">
 			</div>
